@@ -1,0 +1,35 @@
+[general]
+name=Adresses BAN
+qgisMinimumVersion=3.22
+qgisMaximumVersion=3.99
+description=French address search, reverse geocoding (nearest address + cadastral parcel) and batch geocoding with the IGN Géoplateforme geocoding service (Base Adresse Nationale).
+about=Search and identify French addresses using the official IGN Géoplateforme geocoding service (BAN - Base Adresse Nationale), which replaced the former api-adresse.data.gouv.fr API (decommissioned in January 2026).
+
+    Features (dock panel):
+    - Address search with suggestions while typing, biased towards the current map view; GPS or Lambert 93 coordinates are also accepted.
+    - Click on the map to get the nearest address (with distance) and the cadastral parcel (outline drawn on the map).
+    - Copy address / Lambert 93 X Y / GPS coordinates, open Google Maps or Street View, save located points to a temporary layer.
+    - History of the last 50 addresses.
+    - Batch geocoding of an address table (Excel, CSV...) into a temporary point layer, with an OK / to check / not found status for each row.
+    - Address search from the QGIS locator bar (prefix "ban").
+
+    Coverage: France only (addresses and cadastral parcels). Requires an Internet connection; requests use the QGIS network settings (proxy). No API key needed. The service allows 50 requests per second per IP address.
+
+    Compared to similar plugins (French Locator Filter, AdressesFr, QBan(o)...), this plugin gathers in a single panel search, reverse geocoding with cadastral parcel, quick copy tools and batch geocoding.
+
+    FR : Recherche d'adresse avec suggestions, identification au clic (adresse la plus proche + parcelle cadastrale), copie rapide, historique et géocodage d'un fichier, via le service de géocodage de la Géoplateforme IGN. Interface en français.
+version=1.0
+author=ircusers59-debugAI
+email=irc.users.59@gmail.com
+changelog=1.0
+    - First public release: address search with suggestions, reverse geocoding with cadastral parcel, history, quick copy, batch geocoding, locator filter.
+tags=address,adresse,ban,geocoding,géocodage,reverse geocoding,france,cadastre,parcel,géoplateforme,ign
+homepage=https://github.com/ircusers59-debug/qgis-adresses-ban
+repository=https://github.com/ircusers59-debug/qgis-adresses-ban
+tracker=https://github.com/ircusers59-debug/qgis-adresses-ban/issues
+category=Web
+icon=icon.svg
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+server=False
