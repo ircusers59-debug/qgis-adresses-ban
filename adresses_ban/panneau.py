@@ -19,7 +19,7 @@ from qgis.PyQt.QtWidgets import (QApplication, QCheckBox, QComboBox, QDockWidget
                                  QListWidgetItem, QProgressBar, QPushButton, QScrollArea, QTabWidget,
                                  QVBoxLayout, QWidget)
 
-from .api import ECHELLES, WGS84, appel_async, libelle_type, lire_coordonnees, normaliser, vers_l93
+from .api import ECHELLES, WGS84, annuler, appel_async, libelle_type, lire_coordonnees, normaliser, vers_l93
 from .lot import A_VERIFIER, NON_TROUVE, OK, GeocodageLot
 
 CLE = "adresses_ban/"
@@ -181,9 +181,8 @@ class PanneauAdresses(QDockWidget):
 
     def suggerer(self, autocomplete=True, puis_aller=False):
         texte = self.ed_recherche.text().strip()
-        if self.rep_sugg is not None:
-            self.rep_sugg.abort()
-            self.rep_sugg = None
+        annuler(self.rep_sugg)
+        self.rep_sugg = None
         coords = lire_coordonnees(texte)
         if coords:
             lon, lat, lib = coords
@@ -282,7 +281,7 @@ class PanneauAdresses(QDockWidget):
     def identifier(self, p_wgs, origine="clic"):
         """Adresse la plus proche (et parcelle) d'un point WGS84."""
         for r in self.rep_clic:
-            r.abort()
+            annuler(r)
         self.rep_clic = []
         self.effacer_parcelle()
         lon, lat = p_wgs.x(), p_wgs.y()

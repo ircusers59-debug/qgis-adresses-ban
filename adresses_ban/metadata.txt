@@ -18,10 +18,12 @@ about=Search and identify French addresses using the official IGN Géoplateforme
     Compared to similar plugins (French Locator Filter, AdressesFr, QBan(o)...), this plugin gathers in a single panel search, reverse geocoding with cadastral parcel, quick copy tools and batch geocoding.
 
     FR : Recherche d'adresse avec suggestions, identification au clic (adresse la plus proche + parcelle cadastrale), copie rapide, historique et géocodage d'un fichier, via le service de géocodage de la Géoplateforme IGN. Interface en français.
-version=1.0
+version=1.0.1
 author=ircusers59-debugAI
 email=irc.users.59@gmail.com
-changelog=1.0
+changelog=1.0.1
+    - Fix: map click identification failed with "wrapped C/C++ object of type QNetworkReply has been deleted" after some clicks.
+    1.0
     - First public release: address search with suggestions, reverse geocoding with cadastral parcel, history, quick copy, batch geocoding, locator filter.
 tags=address,adresse,ban,geocoding,géocodage,reverse geocoding,france,cadastre,parcel,géoplateforme,ign
 homepage=https://github.com/ircusers59-debug/qgis-adresses-ban

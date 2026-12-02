@@ -8,7 +8,7 @@ from qgis.core import (QgsCategorizedSymbolRenderer, QgsFeature, QgsFeatureReque
                        QgsGeometry, QgsMarkerSymbol, QgsPointXY, QgsRendererCategory, QgsVectorLayer)
 from qgis.PyQt.QtCore import QObject, QTimer, QVariant, pyqtSignal
 
-from .api import appel_async, libelle_type, normaliser
+from .api import annuler, appel_async, libelle_type, normaliser
 
 EN_PARALLELE = 6
 ESSAIS_MAX = 4
@@ -68,7 +68,7 @@ class GeocodageLot(QObject):
         self.annule = True
         self.a_faire.clear()
         for rep in list(self.en_cours.values()):
-            rep.abort()
+            annuler(rep)
         self.en_cours.clear()
         self.termine.emit(None, {"annule": True})
 

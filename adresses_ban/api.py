@@ -8,6 +8,7 @@ import re
 
 from qgis.core import (QgsBlockingNetworkRequest, QgsCoordinateReferenceSystem, QgsCoordinateTransform,
                        QgsNetworkAccessManager, QgsPointXY, QgsProject)
+from qgis.PyQt import sip
 from qgis.PyQt.QtCore import QUrl, QUrlQuery
 from qgis.PyQt.QtNetwork import QNetworkReply, QNetworkRequest
 
@@ -63,6 +64,17 @@ def appel_async(operation, params, rappel):
 
     reponse.finished.connect(fini)
     return reponse
+
+
+def annuler(reponse):
+    """Abort a pending request. Replies already finished are deleted by Qt: ignore them safely."""
+    if reponse is None:
+        return
+    try:
+        if not sip.isdeleted(reponse) and reponse.isRunning():
+            reponse.abort()
+    except RuntimeError:
+        pass  # nosec B110 - reply already deleted by Qt, nothing to abort
 
 
 def appel_bloquant(operation, params, feedback=None):
